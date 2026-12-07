@@ -1,0 +1,125 @@
+Consent chaincode - measured performance (Hyperledger Fabric test-network)
+Date (UTC): 2026-11-28T18:49:49Z
+Env: 2 orgs / 1 peer each, single Raft orderer, CouchDB; Chaincode-as-a-Service
+Client: Fabric Gateway SDK on node v22.23.5; submitTransaction (end-to-end commit)
+WSL2 VM: 8 vCPU, 7.8Gi RAM; single host
+Workload: createConsent; 1000 tx per point after 20-tx warm-up; 3 repetitions
+============================================================
+>>> concurrency=20  run=1  total=1000
+Errors:                   0
+Duration:                 49.55 s
+Throughput:               20.18 TPS
+Latency mean:             988.33 ms
+Latency median (p50):     890 ms
+Latency p95:              1608 ms
+Latency p99:              2263 ms
+
+>>> concurrency=20  run=2  total=1000
+Errors:                   0
+Duration:                 40.66 s
+Throughput:               24.60 TPS
+Latency mean:             810.98 ms
+Latency median (p50):     788 ms
+Latency p95:              1144 ms
+Latency p99:              1309 ms
+
+>>> concurrency=20  run=3  total=1000
+Errors:                   0
+Duration:                 44.99 s
+Throughput:               22.23 TPS
+Latency mean:             898.11 ms
+Latency median (p50):     820 ms
+Latency p95:              1434 ms
+Latency p99:              3742 ms
+
+>>> concurrency=50  run=1  total=1000
+Errors:                   0
+Duration:                 21.25 s
+Throughput:               47.05 TPS
+Latency mean:             1048.13 ms
+Latency median (p50):     989 ms
+Latency p95:              1484 ms
+Latency p99:              1661 ms
+
+>>> concurrency=50  run=2  total=1000
+Errors:                   0
+Duration:                 22.25 s
+Throughput:               44.94 TPS
+Latency mean:             1098.25 ms
+Latency median (p50):     1077 ms
+Latency p95:              1566 ms
+Latency p99:              1740 ms
+
+>>> concurrency=50  run=3  total=1000
+Errors:                   0
+Duration:                 23.44 s
+Throughput:               42.66 TPS
+Latency mean:             1160.43 ms
+Latency median (p50):     1066 ms
+Latency p95:              1900 ms
+Latency p99:              2592 ms
+
+>>> concurrency=100  run=1  total=1000
+Errors:                   0
+Duration:                 25.13 s
+Throughput:               39.79 TPS
+Latency mean:             2432.72 ms
+Latency median (p50):     2488 ms
+Latency p95:              3233 ms
+Latency p99:              3577 ms
+
+>>> concurrency=100  run=2  total=1000
+Errors:                   0
+Duration:                 32.36 s
+Throughput:               30.91 TPS
+Latency mean:             3176.61 ms
+Latency median (p50):     3175 ms
+Latency p95:              4193 ms
+Latency p99:              4586 ms
+
+>>> concurrency=100  run=3  total=1000
+Errors:                   0
+Duration:                 29.72 s
+Throughput:               33.65 TPS
+Latency mean:             2903.09 ms
+Latency median (p50):     2929 ms
+Latency p95:              3702 ms
+Latency p99:              3946 ms
+
+>>> concurrency=5  run=1  total=100  (low-concurrency batch-timeout floor)
+Errors:                   0
+Duration:                 43.62 s
+Throughput:               2.29 TPS
+Latency mean:             2180.87 ms
+
+=== Container CPU/memory during a concurrency-100 load (resource profile) ===
+peer0org2_consent_ccaas CPU=0.61% MEM=52.06MiB / 7.757GiB
+peer0org1_consent_ccaas CPU=0.00% MEM=51.83MiB / 7.757GiB
+peer0.org2.example.com CPU=2.66% MEM=101.4MiB / 7.757GiB
+peer0.org1.example.com CPU=2.76% MEM=122.1MiB / 7.757GiB
+orderer.example.com CPU=0.10% MEM=173.3MiB / 7.757GiB
+couchdb1 CPU=0.32% MEM=121.1MiB / 7.757GiB
+couchdb0 CPU=0.40% MEM=143.1MiB / 7.757GiB
+ca_orderer CPU=0.00% MEM=8.938MiB / 7.757GiB
+--- snapshot 1 ---
+peer0org2_consent_ccaas CPU=0.49% MEM=52.05MiB / 7.757GiB
+peer0org1_consent_ccaas CPU=0.00% MEM=51.83MiB / 7.757GiB
+peer0.org2.example.com CPU=3.16% MEM=101.7MiB / 7.757GiB
+peer0.org1.example.com CPU=5.19% MEM=119.8MiB / 7.757GiB
+orderer.example.com CPU=0.07% MEM=173.5MiB / 7.757GiB
+couchdb1 CPU=0.23% MEM=121.1MiB / 7.757GiB
+couchdb0 CPU=0.66% MEM=142.8MiB / 7.757GiB
+ca_orderer CPU=0.00% MEM=8.938MiB / 7.757GiB
+--- snapshot 2 ---
+peer0org2_consent_ccaas CPU=0.00% MEM=51.38MiB / 7.757GiB
+peer0org1_consent_ccaas CPU=0.00% MEM=51.34MiB / 7.757GiB
+peer0.org2.example.com CPU=2.52% MEM=101.2MiB / 7.757GiB
+peer0.org1.example.com CPU=2.59% MEM=118.9MiB / 7.757GiB
+orderer.example.com CPU=0.13% MEM=173.3MiB / 7.757GiB
+couchdb1 CPU=0.34% MEM=121.2MiB / 7.757GiB
+couchdb0 CPU=0.39% MEM=143.5MiB / 7.757GiB
+ca_orderer CPU=0.00% MEM=8.938MiB / 7.757GiB
+--- snapshot 3 ---
+(throughput of the profiled run:)
+Errors:                   0
+Throughput:               37.87 TPS

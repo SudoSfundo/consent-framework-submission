@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consent Request Flow - Blockchain Healthcare</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .flow-header { text-align: center; margin-bottom: 2rem; }
+        .flow-title { color: #2c3e50; font-size: 2rem; margin-bottom: 0.5rem; }
+        .flow-subtitle { color: #7f8c8d; }
+        .step-container { display: flex; align-items: center; margin-bottom: 2rem; position: relative; }
+        .step-number { background: #3498db; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; flex-shrink: 0; }
+        .step-content { background: white; margin-left: 2rem; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex: 1; }
+        .step-title { color: #2c3e50; font-size: 1.2rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .step-description { color: #34495e; margin-bottom: 1rem; }
+        .step-details { background: #ecf0f1; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .step-blockchain { background: #e8f4fd; border-left: 4px solid #3498db; padding: 0.8rem; font-family: monospace; font-size: 0.9rem; color: #2c3e50; }
+        .actor { display: inline-block; background: #2ecc71; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-right: 0.5rem; }
+        .actor-doctor { background: #e74c3c; }
+        .actor-patient { background: #f39c12; }
+        .actor-blockchain { background: #9b59b6; }
+        .flow-line { position: absolute; left: 24px; top: 50px; width: 2px; height: calc(100% + 2rem); background: #bdc3c7; z-index: -1; }
+        .step-container:last-child .flow-line { display: none; }
+        .notification { background: #3498db; color: white; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+        .emergency-flow { background: #e74c3c; }
+        .emergency-flow .step-number { background: #c0392b; }
+        .data-types { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
+        .data-type { background: #3498db; color: white; padding: 0.2rem 0.6rem; border-radius: 15px; font-size: 0.8rem; }
+        .timeline { background: #f8f9fa; padding: 0.5rem; border-radius: 5px; font-size: 0.9rem; }
+        .btn { padding: 0.8rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin: 0.5rem 0.5rem 0.5rem 0; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #2ecc71; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .scenario-toggle { display: flex; gap: 1rem; justify-content: center; margin: 2rem 0; }
+        .toggle-btn { padding: 1rem 2rem; border: 2px solid #3498db; background: white; color: #3498db; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        .toggle-btn.active { background: #3498db; color: white; }
+        .scenario { display: none; }
+        .scenario.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flow-header">
+            <h1 class="flow-title">🔗 Blockchain Consent Request Flow</h1>
+            <p class="flow-subtitle">How patients, doctors, and the system interact for secure, transparent consent management</p>
+        </div>
+
+        <div class="scenario-toggle">
+            <div class="toggle-btn active" onclick="showScenario('normal')">📋 Normal Consent Request</div>
+            <div class="toggle-btn" onclick="showScenario('emergency')">🚨 Emergency Access</div>
+        </div>
+
+        <div class="scenario active" id="normal-scenario">
+            <div class="step-container">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor actor-doctor">Doctor</span>
+                        Doctor Initiates Consent Request
+                    </div>
+                    <div class="step-description">
+                        Dr. Rodriguez needs to access Sarah Johnson's cardiac test results for treatment planning.
+                    </div>
+                    <div class="step-details">
+                        <strong>Request Details:</strong><br>
+                        • Patient: Sarah Johnson (ID: SJ-2025-001)<br>
+                        • Data Needed: Cardiac tests, Blood work, Previous treatments<br>
+                        • Purpose: Ongoing cardiac care and treatment planning<br>
+                        • Duration: 6 months<br>
+                        • Requesting Provider: City General Hospital - Cardiology
+                    </div>
+                    <div class="data-types">
+                        <span class="data-type">Cardiac Tests</span>
+                        <span class="data-type">Blood Work</span>
+                        <span class="data-type">Medical History</span>
+                    </div>
+                    <div class="step-blockchain">
+                        🔗 Smart Contract: ConsentRequest created with ID: 0x7a2b4c8d
+                        Timestamp: 2025-01-15 14:30:22 UTC | Gas Used: 87,432
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor actor-blockchain">Blockchain</span>
+                        System Validates and Records Request
+                    </div>
+                    <div class="step-description">
+                        The blockchain network validates the doctor's credentials and creates an immutable record.
+                    </div>
+                    <div class="step-details">
+                        <strong>Validation Checks:</strong><br>
+                        ✅ Doctor's digital signature verified<br>
+                        ✅ Medical license status confirmed (Active)<br>
+                        ✅ Hospital authorization validated<br>
+                        ✅ HIPAA minimum necessary requirement checked<br>
+                        ✅ Request format and completeness verified
+                    </div>
+                    <div class="step-blockchain">
+                        🔗 Transaction Hash: 0x4f8a2b9c1d3e5f7a8b2c4d6e8f1a3b5c
+                        Block: 458,924 | Confirmations: 6 | Status: Confirmed
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor actor-patient">Patient</span>
+                        Patient Receives Notification
+                    </div>
+                    <div class="step-description">
+                        Sarah receives a secure notification through the patient portal and mobile app.
+                    </div>
+                    <div class="notification">
+                        📱 <strong>New Consent Request</strong><br>
+                        Dr. Rodriguez from City General Hospital is requesting access to your cardiac test results for treatment purposes. 
+                        <button class="btn btn-primary">Review Request</button>
+                    </div>
+                    <div class="step-details">
+                        <strong>Notification Channels:</strong><br>
+                        • Patient portal dashboard<br>
+                        • Mobile app push notification<br>
+                        • Email with secure link<br>
+                        • SMS backup (if configured)
+                    </div>
+                    <div class="timeline">
+                        ⏰ Patient has 72 hours to respond before auto-expiration
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor actor-patient">Patient</span>
+                        Patient Reviews and Decides
+                    </div>
+                    <div class="step-description">
+                        Sarah logs into her patient portal to review the request details and make an informed decision.
+                    </div>
+                    <div class="step-details">
+                        <strong>Patient can see:</strong><br>
+                        • Complete request details and justification<br>
+                        • Doctor's credentials and hospital affiliation<br>
+                        • Exact data types being requested<br>
+                        • Purpose and duration of access<br>
+                        • Her previous interactions with this provider<br>
+                        • Option to modify requested permissions
+                    </div>
+                    <div style="margin: 1rem 0;">
+                        <button class="btn btn-success">✓ Approve Full Request</button>
+                        <button class="btn btn-primary">⚙️ Approve with Modifications</button>
+                        <button class="btn btn-danger">✗ Decline Request</button>
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor actor-blockchain">Blockchain</span>
+                        Consent Decision Recorded
+                    </div>
+                    <div class="step-description">
+                        Sarah approves the request, and her decision is permanently recorded on the blockchain.
+                    </div>
+                    <div class="step-details">
+                        <strong>Patient Decision:</strong> APPROVED<br>
+                        <strong>Modifications:</strong> None<br>
+                        <strong>Digital Signature:</strong> Patient's private key signature verified<br>
+                        <strong>Effective Period:</strong> January 15, 2025 - July 15, 2025<br>
+                        <strong>Access Level:</strong> Read-only for specified data types
+                    </div>
+                    <div class="step-blockchain">
+                        🔗 Consent Hash: 0x9e1f3a5b7c2d4e6f8a1b3c5d7e9f2a4b
+                        Smart Contract Updated | Gas: 112,890 | Status: Active
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor actor-doctor">Doctor</span>
+                        Doctor Receives Access Confirmation
+                    </div>
+                    <div class="step-description">
+                        Dr. Rodriguez receives confirmation that consent has been granted and can now access the approved data.
+                    </div>
+                    <div class="step-details">
+                        <strong>Access Granted For:</strong><br>
+                        ✅ Cardiac test results<br>
+                        ✅ Blood work from last 6 months<br>
+                        ✅ Relevant medical history<br>
+                        <br>
+                        <strong>Access Restrictions:</strong><br>
+                        • Read-only access (no modifications)<br>
+                        • Automatic expiration: July 15, 2025<br>
+                        • All access attempts logged and auditable<br>
+                        • Patient can revoke at any time
+                    </div>
+                    <div class="notification">
+                        ✅ <strong>Consent Approved</strong><br>
+                        You now have access to Sarah Johnson's approved health records. 
+                        <button class="btn btn-primary">Access Records</button>
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor actor-blockchain">Blockchain</span>
+                        Ongoing Audit and Monitoring
+                    </div>
+                    <div class="step-description">
+                        Every data access is logged on the blockchain, creating a permanent, transparent audit trail.
+                    </div>
+                    <div class="step-details">
+                        <strong>Continuous Monitoring:</strong><br>
+                        • Every data access attempt logged with timestamp<br>
+                        • Patient receives notifications of all access<br>
+                        • Automated compliance checking (HIPAA/GDPR)<br>
+                        • Early warning for expiration (30 days notice)<br>
+                        • Anomaly detection for unusual access patterns
+                    </div>
+                    <div class="step-blockchain">
+                        🔗 Audit Log: Real-time blockchain recording
+                        Last Access: 2025-01-15 16:45:33 UTC | Doctor ID: 0x2a4b6c8d
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scenario emergency-flow" id="emergency-scenario">
+            <div class="step-container">
+                <div class="step-number">🚨</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor">Emergency</span>
+                        Emergency Situation Activated
+                    </div>
+                    <div class="step-description">
+                        Patient arrives unconscious at ER. Immediate access to medical records needed for life-saving treatment.
+                    </div>
+                    <div class="step-details">
+                        <strong>Emergency Protocol:</strong><br>
+                        • Patient: Unknown identity - using biometric scan<br>
+                        • Location: City General ER<br>
+                        • Attending: Dr. Emergency (verified ER physician)<br>
+                        • Situation: Life-threatening cardiac event<br>
+                        • Legal Basis: Implied consent for emergency care
+                    </div>
+                    <div class="step-blockchain">
+                        🚨 Emergency Smart Contract: EmergencyAccess initiated
+                        Authority: State Medical Emergency Regulations
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">⚡</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor">System</span>
+                        Automatic Emergency Access Granted
+                    </div>
+                    <div class="step-description">
+                        System automatically grants temporary access to critical medical information under emergency protocols.
+                    </div>
+                    <div class="step-details">
+                        <strong>Emergency Access Includes:</strong><br>
+                        ✅ Allergies and adverse reactions<br>
+                        ✅ Current medications<br>
+                        ✅ Critical medical conditions<br>
+                        ✅ Emergency contact information<br>
+                        ⏰ Time-limited: 24 hours maximum<br>
+                        📝 Requires post-emergency documentation
+                    </div>
+                    <div class="notification emergency-flow">
+                        🚨 <strong>Emergency Access Granted</strong><br>
+                        Critical medical data unlocked for emergency treatment. 
+                        Patient notification will be sent when stable.
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">📋</div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <span class="actor">Patient</span>
+                        Post-Emergency Notification and Consent
+                    </div>
+                    <div class="step-description">
+                        Once patient is stable, they are notified of emergency access and can provide retroactive consent for continued care.
+                    </div>
+                    <div class="step-details">
+                        <strong>Patient Rights Protected:</strong><br>
+                        • Full disclosure of what data was accessed<br>
+                        • Opportunity to provide ongoing consent<br>
+                        • Right to restrict future access<br>
+                        • Complete audit trail available<br>
+                        • Legal compliance with emergency care regulations
+                    </div>
+                    <div class="step-blockchain">
+                        🔗 Post-Emergency Consent: Patient notification sent
+                        Emergency access expires automatically in 18 hours
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScenario(scenarioType) {
+            // Hide all scenarios
+            document.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+            
+            // Show selected scenario
+            document.getElementById(scenarioType + '-scenario').classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

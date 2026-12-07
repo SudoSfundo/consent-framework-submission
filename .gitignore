@@ -1,0 +1,73 @@
+# Node modules
+node_modules/
+package-lock.json
+
+# SonarQube scanner files
+.scannerwork/
+
+# Dissertation source files (not needed for code submission)
+Chapter_*.md
+CONDENSED_*.md
+*.pdf
+*.docx
+
+# Correction and review documents
+CITATION_*.md
+EXACT_CHANGES_*.md
+CORRECTED_*.md
+CORRECTIONS_*.md
+ACTION_PLAN_*.md
+VERIFICATION_*.md
+IMMEDIATE_*.md
+IMPLEMENTATION_CHECKLIST*.md
+PREPARE_FOR_SUBMISSION.md
+FINAL_CLEANUP*.md
+REVIEWER_*.md
+REVIEW_*.md
+
+# Diagram source files (keep only final versions in code)
+ALL_DIAGRAMS_MERMAID.md
+DIAGRAM_*.md
+
+# Screenshots and images (keep only diagrams)
+screenshots/
+images/
+
+# Backup and working files
+*_BACKUP*
+*_OLD*
+*_TEMP*
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files with secrets
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Build directories
+build/
+dist/
+
+# Docker volumes
+docker-volumes/

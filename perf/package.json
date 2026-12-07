@@ -1,0 +1,13 @@
+{
+  "name": "consent-loadtest",
+  "version": "1.0.0",
+  "description": "Throughput/latency load test for the consent chaincode (Fabric Gateway SDK)",
+  "main": "loadtest.js",
+  "scripts": {
+    "start": "node loadtest.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.10.6",
+    "@hyperledger/fabric-gateway": "^1.5.1"
+  }
+}

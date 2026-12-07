@@ -1,0 +1,36 @@
+{
+  "name": "consent-chaincode",
+  "version": "1.0.0",
+  "description": "Hyperledger Fabric chaincode for blockchain-based patient consent management",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "test": "jest --coverage"
+  },
+  "dependencies": {
+    "fabric-contract-api": "^2.5.4",
+    "fabric-shim": "^2.5.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverage": true,
+    "collectCoverageFrom": [
+      "consentManagement.js",
+      "accessControl.js",
+      "auditLog.js",
+      "compliancePolicy.js"
+    ],
+    "coverageReporters": ["lcov", "text", "text-summary"],
+    "coverageDirectory": "coverage",
+    "moduleNameMapper": {
+      "^fabric-contract-api$": "<rootDir>/test/stubs/fabric-contract-api.js"
+    },
+    "testMatch": ["<rootDir>/test/**/*.test.js"]
+  }
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Provider Dashboard - Blockchain Consent System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; }
+        .header { background: #1a5490; color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .user-info { display: flex; align-items: center; gap: 1rem; }
+        .provider-badge { background: #28a745; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 1rem; }
+        .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .card { background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h2 { color: #1a5490; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .patient-row { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr; gap: 1rem; padding: 1rem; border-bottom: 1px solid #dee2e6; align-items: center; }
+        .patient-row:hover { background: #f8f9fa; }
+        .patient-name { font-weight: bold; color: #1a5490; }
+        .patient-id { color: #6c757d; font-size: 0.9rem; }
+        .consent-status { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-align: center; }
+        .status-granted { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-expired { background: #f8d7da; color: #721c24; }
+        .status-revoked { background: #f5c6cb; color: #721c24; }
+        .data-access { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+        .access-badge { background: #e9ecef; color: #495057; padding: 0.2rem 0.5rem; border-radius: 12px; font-size: 0.7rem; }
+        .access-allowed { background: #d1ecf1; color: #0c5460; }
+        .btn { padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: all 0.3s; font-size: 0.8rem; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.7rem; }
+        .btn:hover { opacity: 0.8; transform: translateY(-1px); }
+        .request-form { background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-control { width: 100%; padding: 0.5rem; border: 1px solid #ced4da; border-radius: 5px; }
+        .checkbox-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem; }
+        .alert { padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .alert-info { background: #d1ecf1; color: #0c5460; border-left: 4px solid #007bff; }
+        .alert-warning { background: #fff3cd; color: #856404; border-left: 4px solid #ffc107; }
+        .blockchain-verify { font-family: monospace; font-size: 0.7rem; color: #6c757d; margin-top: 0.5rem; }
+        .audit-entry { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; border-bottom: 1px solid #dee2e6; }
+        .timestamp { color: #6c757d; font-size: 0.8rem; }
+        .table-header { background: #e9ecef; font-weight: bold; border-bottom: 2px solid #dee2e6; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🏥 HealthChain Provider Portal</div>
+        <div class="user-info">
+            <span class="provider-badge">🔗 Blockchain Verified</span>
+            <span>Dr. Maria Rodriguez - City General Hospital</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alert alert-info">
+            🔐 All consent requests and data access are recorded on the blockchain for complete transparency and compliance with HIPAA/GDPR regulations.
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>
+                    <span>👥</span>
+                    Patient Consent Status
+                </h2>
+                
+                <div class="patient-row table-header">
+                    <div>Patient Information</div>
+                    <div>Consent Status</div>
+                    <div>Data Access</div>
+                    <div>Expires</div>
+                    <div>Actions</div>
+                </div>
+
+                <div class="patient-row">
+                    <div>
+                        <div class="patient-name">Sarah Johnson</div>
+                        <div class="patient-id">ID: SJ-2025-001 | DOB: 03/15/1985</div>
+                    </div>
+                    <div class="consent-status status-granted">ACTIVE</div>
+                    <div class="data-access">
+                        <span class="access-badge access-allowed">Lab Results</span>
+                        <span class="access-badge access-allowed">Prescriptions</span>
+                        <span class="access-badge access-allowed">Vital Signs</span>
+                    </div>
+                    <div>Dec 2026</div>
+                    <div>
+                        <button class="btn btn-primary btn-sm">View Records</button>
+                    </div>
+                </div>
+
+                <div class="patient-row">
+                    <div>
+                        <div class="patient-name">Michael Chen</div>
+                        <div class="patient-id">ID: MC-2025-002 | DOB: 07/22/1978</div>
+                    </div>
+                    <div class="consent-status status-pending">PENDING</div>
+                    <div class="data-access">
+                        <span class="access-badge">Cardiac Tests</span>
+                        <span class="access-badge">Medical History</span>
+                    </div>
+                    <div>-</div>
+                    <div>
+                        <button class="btn btn-warning btn-sm">Follow Up</button>
+                    </div>
+                </div>
+
+                <div class="patient-row">
+                    <div>
+                        <div class="patient-name">Emma Thompson</div>
+                        <div class="patient-id">ID: ET-2025-003 | DOB: 11/08/1992</div>
+                    </div>
+                    <div class="consent-status status-granted">ACTIVE</div>
+                    <div class="data-access">
+                        <span class="access-badge access-allowed">Radiology</span>
+                        <span class="access-badge access-allowed">Blood Work</span>
+                    </div>
+                    <div>Jun 2025</div>
+                    <div>
+                        <button class="btn btn-primary btn-sm">View Records</button>
+                    </div>
+                </div>
+
+                <div class="patient-row">
+                    <div>
+                        <div class="patient-name">Robert Davis</div>
+                        <div class="patient-id">ID: RD-2025-004 | DOB: 05/12/1967</div>
+                    </div>
+                    <div class="consent-status status-expired">EXPIRED</div>
+                    <div class="data-access">
+                        <span class="access-badge">Surgery Notes</span>
+                        <span class="access-badge">Recovery Data</span>
+                    </div>
+                    <div>Jan 2025</div>
+                    <div>
+                        <button class="btn btn-success btn-sm">Request Renewal</button>
+                    </div>
+                </div>
+
+                <div class="patient-row">
+                    <div>
+                        <div class="patient-name">Lisa Martinez</div>
+                        <div class="patient-id">ID: LM-2025-005 | DOB: 09/03/1988</div>
+                    </div>
+                    <div class="consent-status status-revoked">REVOKED</div>
+                    <div class="data-access">
+                        <span class="access-badge">Mental Health</span>
+                    </div>
+                    <div>-</div>
+                    <div>
+                        <button class="btn btn-warning btn-sm" disabled>No Access</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="card">
+                    <h2>
+                        <span>📝</span>
+                        Request Patient Consent
+                    </h2>
+                    
+                    <div class="request-form">
+                        <div class="form-group">
+                            <label>Patient ID or Name:</label>
+                            <input type="text" class="form-control" placeholder="Enter patient identifier">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Data Types Needed:</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox"> Medical History</label>
+                                <label><input type="checkbox"> Lab Results</label>
+                                <label><input type="checkbox"> Radiology</label>
+                                <label><input type="checkbox"> Prescriptions</label>
+                                <label><input type="checkbox"> Vital Signs</label>
+                                <label><input type="checkbox"> Mental Health</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Purpose:</label>
+                            <select class="form-control">
+                                <option>Emergency Treatment</option>
+                                <option>Ongoing Care</option>
+                                <option>Consultation</option>
+                                <option>Research (with IRB approval)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Duration:</label>
+                            <select class="form-control">
+                                <option>Emergency Only (24 hours)</option>
+                                <option>Short Term (1 month)</option>
+                                <option>Standard Care (6 months)</option>
+                                <option>Extended Care (1 year)</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%;">Send Consent Request</button>
+                        
+                        <div class="blockchain-verify">
+                            Request will be cryptographically signed and recorded on blockchain
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>
+                        <span>📊</span>
+                        Today's Activity
+                    </h2>
+                    
+                    <div class="audit-entry">
+                        <div>
+                            <strong>Consent Granted</strong><br>
+                            Sarah Johnson approved cardiac test access
+                        </div>
+                        <div class="timestamp">10:30 AM</div>
+                    </div>
+
+                    <div class="audit-entry">
+                        <div>
+                            <strong>Data Accessed</strong><br>
+                            Viewed Emma Thompson lab results
+                        </div>
+                        <div class="timestamp">09:15 AM</div>
+                    </div>
+
+                    <div class="audit-entry">
+                        <div>
+                            <strong>Consent Expired</strong><br>
+                            Robert Davis authorization ended
+                        </div>
+                        <div class="timestamp">08:00 AM</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>
+                        <span>⚠️</span>
+                        Compliance Alerts
+                    </h2>
+                    
+                    <div class="alert alert-warning">
+                        <strong>Attention:</strong> 3 patients have expiring consents within 30 days. Review and renew if needed.
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-primary btn-sm">View Compliance Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

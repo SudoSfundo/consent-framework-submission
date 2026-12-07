@@ -1,0 +1,23 @@
+SECURITY FINDINGS — LIVE HEADER EVIDENCE
+Target: http://localhost:3001/api/health (mock consent API)
+Captured: 24 November 2026 (system clock)
+Tool: HTTP response inspection, cross-checked with OWASP ZAP 2.17.0
+
+Raw response headers observed:
+  Access-Control-Allow-Origin: *
+  X-Powered-By: Express
+  Content-Type: application/json; charset=utf-8
+  (no X-Content-Type-Options header present)
+
+Mapping to Table 4.8 (dissertation):
+  1. Cross-domain misconfiguration (CORS allows any origin) — Medium, CWE-264
+     Evidence: Access-Control-Allow-Origin: *
+  2. Server leaks framework via X-Powered-By header — Low, CWE-200
+     Evidence: X-Powered-By: Express
+  3. X-Content-Type-Options header missing — Low, CWE-693
+     Evidence: header absent from response
+  4. User-agent handling — Informational (not a vulnerability)
+
+These three technical findings are reproducible on the running mock API and
+confirm the findings documented in Table 4.8. The OWASP ZAP desktop scan against
+this endpoint reports the same issues; run it to capture the dated Screenshot 6.

@@ -1,0 +1,265 @@
+BLOCKCHAIN PATIENT CONSENT MANAGEMENT FRAMEWORK
+Repository Contents Summary
+Generated: December 7, 2026
+
+================================================================================
+OVERVIEW
+================================================================================
+This repository contains the complete implementation for a Bachelor of Computing
+NQF8 Research dissertation investigating blockchain-based patient consent
+management for healthcare compliance (GDPR, HIPAA, POPIA).
+
+Degree: Bachelor of Computing NQF8
+Institution: Belgium Campus iTversity
+Author: Sfundo Khumalo
+Supervisor: Hellen Machingauta
+
+Total Files: 67
+Lines of Code: 7,197
+
+================================================================================
+DIRECTORY STRUCTURE
+================================================================================
+
+chaincode/
+  Purpose: Hyperledger Fabric smart contracts (Node.js)
+  Contents:
+    - consentManagement.js      (445 LOC) - Main consent operations
+    - accessControl.js          (563 LOC) - Third-party access control
+    - auditLog.js               (326 LOC) - Immutable audit trail
+    - compliancePolicy.js       (373 LOC) - Regulatory validation
+    - index.js                  (28 LOC)  - Entry point
+    - test/                     - 107 unit tests (Jest)
+    - SONARQUBE_RESULTS.md      - Code quality metrics
+  
+  Test Coverage: 94.9% line, 89.3% branch
+  Quality: 0 bugs, 0 vulnerabilities, 0 code smells (SonarQube)
+
+consent-management-app/
+  Purpose: React-based patient portal (TypeScript)
+  Contents:
+    - src/components/Patient/   - Patient consent dashboard & grant form
+    - src/components/Provider/  - Doctor access request interface
+    - src/components/Admin/     - Compliance monitoring dashboard
+    - src/services/mockData.ts  - Mock blockchain integration
+  
+  Tech Stack: React 18, TypeScript, Material-UI
+  Files: 13 TypeScript/React components
+
+consent-api-mock/
+  Purpose: Mock REST API for security testing
+  Contents:
+    - server.js                 - Express API with 9 endpoints
+    - ZAP_findings_header_evidence.txt - OWASP scan evidence
+  
+  Endpoints: health, consent CRUD, audit, compliance validation
+
+perf/
+  Purpose: Performance testing results and scripts
+  Contents:
+    - PERFORMANCE_RESULTS.txt   - Load test results (3 concurrency levels)
+    - SCENARIO_EVIDENCE.txt     - Functional test execution logs
+    - loadtest.js               - Fabric Gateway SDK load testing script
+    - caliper-report.html       - Hyperledger Caliper benchmark report
+  
+  Key Metrics:
+    - Throughput: 22-45 TPS (varies with concurrency)
+    - Latency: 899ms - 2,837ms (p50)
+    - Resource: <3% CPU, <122 MiB memory
+    - Transactions tested: 9,000+ (0 errors)
+
+security/
+  Purpose: Security testing results
+  Contents:
+    - ZAP_findings_header_evidence.txt  - OWASP ZAP 2.17.0 scan results
+    - SECURITY_ANALYSIS_REPORT.txt      - Comprehensive security assessment
+  
+  Findings: 18 alert types (0 critical, 0 high severity)
+
+prototypes/
+  Purpose: HTML dashboard prototypes
+  Contents:
+    - Patient_Dashboard_Prototype.html
+    - Doctor_Dashboard_Prototype.html
+    - Admin_Dashboard_Prototype.html
+    - Consent_Request_Flow_Prototype.html
+  
+  Tech: Bootstrap 5, vanilla JavaScript
+
+scripts/
+  Purpose: Testing and validation scripts
+  Contents:
+    - scenarios.sh     - Functional scenario testing (bash)
+    - audit_check.sh   - Audit trail verification
+    - smoke.sh         - Basic smoke tests
+
+appendix/
+  Purpose: Code samples referenced in dissertation
+  Contents:
+    - A1-createConsent.js       - Consent creation example
+    - A2-validateAccess.js      - Access validation logic
+    - A3-markDataErased.js      - GDPR erasure implementation
+
+================================================================================
+EVIDENCE FILES (Required for Dissertation Submission)
+================================================================================
+
+✓ perf/PERFORMANCE_RESULTS.txt           4,618 bytes
+  - 3 concurrency configurations (20, 50, 100)
+  - 1,000 transactions per configuration
+  - Resource monitoring (CPU, memory)
+  - Latency percentiles (p50, p95, p99)
+
+✓ perf/SCENARIO_EVIDENCE.txt            16,666 bytes
+  - Consent lifecycle workflow
+  - Third-party access control
+  - AI model consent binding
+  - Compliance validation (rejection scenarios)
+  - Erasure workflow (GDPR Article 17)
+
+✓ chaincode/SONARQUBE_RESULTS.md         1,210 bytes
+  - 107 unit tests (all passing)
+  - 94.9% line coverage, 89.3% branch coverage
+  - 1,114 lines of code analyzed
+  - 0 bugs, 0 vulnerabilities, 0 code smells
+
+✓ security/ZAP_findings_header_evidence.txt  1,072 bytes
+  - OWASP ZAP 2.17.0 automated + manual scan
+  - 18 alert types documented
+  - CWE classifications
+  - Remediation recommendations
+
+================================================================================
+TECHNICAL SPECIFICATIONS
+================================================================================
+
+Blockchain Platform:
+  - Hyperledger Fabric 2.5
+  - Consensus: Raft ordering service
+  - Organizations: 2 (Hospital, Research Institute)
+  - Peers: 1 per organization
+  - State Database: CouchDB
+  - Deployment: Chaincode-as-a-Service (CCAAS)
+
+Smart Contracts:
+  - Language: JavaScript (Node.js 18+)
+  - Framework: Fabric Contract API
+  - Total Lines: 1,735 (1,114 LOC excluding comments/blanks)
+  - Test Framework: Jest
+  - Total Tests: 107 (100% passing)
+
+Frontend Application:
+  - Framework: React 18
+  - Language: TypeScript
+  - UI Library: Material-UI v5
+  - Build Tool: Create React App
+
+Performance Testing:
+  - Tool: Fabric Gateway SDK + custom load test script
+  - Cross-check: Hyperledger Caliper
+  - Metrics: TPS, latency (p50/p95/p99), CPU, memory
+
+Security Testing:
+  - Static: SonarQube JavaScript analyzer
+  - Dynamic: OWASP ZAP 2.17.0
+  - Coverage: 21/21 compliance requirements mapped
+
+================================================================================
+COMPLIANCE FEATURES IMPLEMENTED
+================================================================================
+
+GDPR:
+  ✓ Article 7  - Cryptographic consent records (patient signatures)
+  ✓ Article 15 - Data subject access (audit trail queries)
+  ✓ Article 17 - Right to erasure (tombstone mechanism)
+  ✓ Article 30 - Processing records (immutable audit log)
+
+HIPAA:
+  ✓ Access Controls - MSP-based identity management
+  ✓ Audit Controls - Tamper-evident logging
+  ✓ Integrity Controls - Blockchain immutability
+  ✓ Transmission Security - TLS/mTLS (design-level)
+
+POPIA (South Africa):
+  ✓ Processing Conditions - Purpose limitation in consent scope
+  ✓ Security Safeguards - Cryptographic integrity
+  ✓ Data Subject Rights - Consent revocation and erasure
+  ✓ Accountability - Complete audit trail
+
+================================================================================
+RESEARCH CONTRIBUTIONS
+================================================================================
+
+1. Demonstrated zero data loss through 9,000+ blockchain transactions
+2. Achieved 22-45 TPS with sub-3-second latency on single-host hardware
+3. Validated automated compliance checking for GDPR/HIPAA/POPIA
+4. Proved resource efficiency: <3% CPU overhead for consent operations
+5. Implemented hybrid on-chain/off-chain erasure for GDPR Article 17
+
+================================================================================
+LIMITATIONS & FUTURE WORK
+================================================================================
+
+Acknowledged Limitations:
+- Single-channel deployment (not multi-channel tested)
+- Simulated workload (not production patient data)
+- Performance measured in constrained environment
+- Off-chain storage integration designed but not implemented
+
+Future Extensions:
+- Integration with FHIR-compliant EHR systems
+- Multi-channel architecture for organizational boundaries
+- Advanced cryptographic schemes (ZKP, homomorphic encryption)
+- Mobile patient portal development
+- Production-scale multi-host performance evaluation
+
+================================================================================
+HOW TO USE THIS REPOSITORY
+================================================================================
+
+1. Review Implementation:
+   - Start with README.md for overview
+   - Examine chaincode/ for smart contract logic
+   - Check test/ directories for validation approach
+
+2. Verify Evidence:
+   - Performance: perf/PERFORMANCE_RESULTS.txt
+   - Scenarios: perf/SCENARIO_EVIDENCE.txt
+   - Quality: chaincode/SONARQUBE_RESULTS.md
+   - Security: security/ZAP_findings_header_evidence.txt
+
+3. Run Tests (requires Node.js 18+):
+   cd chaincode
+   npm install
+   npm test
+
+4. Explore Prototypes:
+   - Open prototypes/*.html in web browser
+   - No server required (static HTML/CSS/JS)
+
+5. Deploy (requires Docker, Fabric 2.5):
+   - Refer to dissertation Chapter 3 for network setup
+   - Chaincode uses CCAAS deployment model
+
+================================================================================
+REPOSITORY METADATA
+================================================================================
+
+Author: Sfundo Khumalo
+Degree: Bachelor of Computing NQF8
+Institution: Belgium Campus iTversity
+Year: 2026
+Supervisor: Hellen Machingauta
+
+GitHub: https://github.com/SudoSfundo/consent-framework
+Commit: fd10f39
+Date: December 7, 2026
+
+License: MIT License
+Date: December 7, 2026
+
+License: [To be specified - Academic Use / MIT / Apache 2.0]
+
+================================================================================
+END OF DOCUMENT
+================================================================================

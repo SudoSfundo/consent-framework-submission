@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Consent Dashboard - Blockchain Healthcare</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+        .header { background: #2c3e50; color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .user-info { display: flex; align-items: center; gap: 1rem; }
+        .blockchain-badge { background: #3498db; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .card { background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h2 { color: #2c3e50; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .icon { width: 24px; height: 24px; }
+        .consent-item { background: #ecf0f1; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; border-left: 4px solid #3498db; }
+        .consent-header { display: flex; justify-content: between; align-items: center; margin-bottom: 0.5rem; }
+        .provider-name { font-weight: bold; color: #2c3e50; }
+        .consent-status { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .status-active { background: #2ecc71; color: white; }
+        .status-pending { background: #f39c12; color: white; }
+        .status-revoked { background: #e74c3c; color: white; }
+        .data-types { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
+        .data-type { background: #3498db; color: white; padding: 0.2rem 0.6rem; border-radius: 15px; font-size: 0.7rem; }
+        .btn { padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-success { background: #2ecc71; color: white; }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
+        .blockchain-hash { font-family: monospace; font-size: 0.8rem; color: #7f8c8d; }
+        .audit-entry { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; border-bottom: 1px solid #ecf0f1; }
+        .timestamp { color: #7f8c8d; font-size: 0.8rem; }
+        .action { font-weight: bold; }
+        .action-grant { color: #2ecc71; }
+        .action-revoke { color: #e74c3c; }
+        .action-access { color: #3498db; }
+        .notification { background: #3498db; color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🏥 HealthChain Consent</div>
+        <div class="user-info">
+            <span class="blockchain-badge">🔗 Secured by Blockchain</span>
+            <span>Sarah Johnson (Patient ID: 0x7a8f...)</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="notification">
+            🔔 New consent request from Dr. Martinez for accessing your cardiac test results. <button class="btn btn-success" style="margin-left: 1rem;">Review Request</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>
+                    <span>🛡️</span>
+                    My Active Consents
+                </h2>
+                
+                <div class="consent-item">
+                    <div class="consent-header">
+                        <div class="provider-name">City General Hospital</div>
+                        <span class="consent-status status-active">ACTIVE</span>
+                    </div>
+                    <div class="data-types">
+                        <span class="data-type">Lab Results</span>
+                        <span class="data-type">Prescriptions</span>
+                        <span class="data-type">Vital Signs</span>
+                    </div>
+                    <div style="margin: 0.5rem 0;">
+                        <strong>Purpose:</strong> Ongoing treatment and monitoring<br>
+                        <strong>Expires:</strong> December 2026<br>
+                        <strong>Last Access:</strong> 2 hours ago
+                    </div>
+                    <div class="blockchain-hash">Hash: 0x4f2a8b9c1d3e5f7a8b2c4d6e8f1a3b5c7d9e2f4a6b8c1d3e5f7a</div>
+                    <button class="btn btn-danger" style="margin-top: 0.5rem;">Revoke Access</button>
+                </div>
+
+                <div class="consent-item">
+                    <div class="consent-header">
+                        <div class="provider-name">Dr. Smith Family Practice</div>
+                        <span class="consent-status status-active">ACTIVE</span>
+                    </div>
+                    <div class="data-types">
+                        <span class="data-type">Medical History</span>
+                        <span class="data-type">Allergies</span>
+                    </div>
+                    <div style="margin: 0.5rem 0;">
+                        <strong>Purpose:</strong> Annual checkup and preventive care<br>
+                        <strong>Expires:</strong> March 2025<br>
+                        <strong>Last Access:</strong> 5 days ago
+                    </div>
+                    <div class="blockchain-hash">Hash: 0x8a1b2c3d4e5f6a7b8c9d1e2f3a4b5c6d7e8f9a1b2c3d4e5f6a7b</div>
+                    <button class="btn btn-primary" style="margin-top: 0.5rem;">Modify Access</button>
+                </div>
+
+                <div class="consent-item">
+                    <div class="consent-header">
+                        <div class="provider-name">Research Study XYZ</div>
+                        <span class="consent-status status-pending">PENDING</span>
+                    </div>
+                    <div class="data-types">
+                        <span class="data-type">Genetic Data</span>
+                        <span class="data-type">Lifestyle Data</span>
+                    </div>
+                    <div style="margin: 0.5rem 0;">
+                        <strong>Purpose:</strong> Cardiovascular disease research<br>
+                        <strong>Duration:</strong> 24 months<br>
+                        <strong>Status:</strong> Awaiting your approval
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <button class="btn btn-success">Approve</button>
+                        <button class="btn btn-danger">Decline</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>
+                    <span>📋</span>
+                    Consent Audit Trail
+                </h2>
+                
+                <div class="audit-entry">
+                    <div>
+                        <div class="action action-access">Data Accessed</div>
+                        <div>City General Hospital accessed Lab Results</div>
+                    </div>
+                    <div class="timestamp">2 hours ago</div>
+                </div>
+
+                <div class="audit-entry">
+                    <div>
+                        <div class="action action-grant">Consent Granted</div>
+                        <div>Access granted to Dr. Martinez for Cardiac Tests</div>
+                    </div>
+                    <div class="timestamp">1 day ago</div>
+                </div>
+
+                <div class="audit-entry">
+                    <div>
+                        <div class="action action-access">Data Accessed</div>
+                        <div>Dr. Smith accessed Medical History</div>
+                    </div>
+                    <div class="timestamp">5 days ago</div>
+                </div>
+
+                <div class="audit-entry">
+                    <div>
+                        <div class="action action-revoke">Consent Revoked</div>
+                        <div>Access revoked from Memorial Hospital</div>
+                    </div>
+                    <div class="timestamp">1 week ago</div>
+                </div>
+
+                <div class="audit-entry">
+                    <div>
+                        <div class="action action-grant">Consent Granted</div>
+                        <div>Access granted to City General Hospital</div>
+                    </div>
+                    <div class="timestamp">2 weeks ago</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <h2>
+                <span>⚙️</span>
+                Consent Management Controls
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="text-align: center; padding: 1rem; border: 2px dashed #3498db; border-radius: 8px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
+                    <h3>Grant New Consent</h3>
+                    <p style="color: #7f8c8d; margin: 0.5rem 0;">Allow a new provider access to your health data</p>
+                    <button class="btn btn-primary">Start Process</button>
+                </div>
+                <div style="text-align: center; padding: 1rem; border: 2px dashed #2ecc71; border-radius: 8px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔍</div>
+                    <h3>View Data Usage</h3>
+                    <p style="color: #7f8c8d; margin: 0.5rem 0;">See detailed logs of who accessed what data</p>
+                    <button class="btn btn-success">View Logs</button>
+                </div>
+                <div style="text-align: center; padding: 1rem; border: 2px dashed #e74c3c; border-radius: 8px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚫</div>
+                    <h3>Emergency Override</h3>
+                    <p style="color: #7f8c8d; margin: 0.5rem 0;">Revoke all access in case of emergency</p>
+                    <button class="btn btn-danger">Emergency Stop</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
